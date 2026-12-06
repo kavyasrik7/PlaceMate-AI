@@ -1,0 +1,35 @@
+{
+  "dataset": {
+    "source_file": "Placement_RAG_Dataset_Enhanced.pdf",
+    "institution": "SVECW \u00b7 Department of Information Technology \u00b7 RAG-ATHON 24",
+    "total_pages": 14,
+    "note": "PDF Section 1 header states '19 companies', while the actual structured tables in Sections 1, 3, and 7 contain 20 company rows (TCS through Samsung R&D;)."
+  },
+  "run_timestamp": "2026-12-06T14:09:00.422238+00:00",
+  "database_path": "C:\\Users\\kotag\\OneDrive\\Desktop\\PlacementBot\\data\\processed\\placemate.db",
+  "chunks_path": "C:\\Users\\kotag\\OneDrive\\Desktop\\PlacementBot\\data\\processed\\chunks.json",
+  "counts": {
+    "companies": 20,
+    "interview_rounds_raw": 57,
+    "interview_rounds_deduped": 19,
+    "interview_duplicates_removed": 38,
+    "hiring_rows": 20,
+    "trend_rows": 40,
+    "conflict_rows": 5,
+    "overall_stats_rows": 20,
+    "total_chunks": 110,
+    "global_duplicates_removed": 0,
+    "eval_questions_excluded_from_corpus": 30,
+    "adversarial_queries_excluded_from_corpus": 8
+  },
+  "chunk_breakdown_by_section": {
+    "eligibility": 20,
+    "interview": 19,
+    "hiring": 20,
+    "statistics": 1,
+    "trend": 40,
+    "conflict": 10
+  },
+  "section_10_target_range": "80-120",
+  "within_target_range": true
+}

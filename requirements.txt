@@ -1,0 +1,13 @@
+# Core (Day 1 - Python 3.13+ stdlib + pandas/numpy)
+pandas>=2.2.0
+numpy>=2.0.0
+
+# Optional PDF extraction when ingesting raw PDF directly
+pdfplumber>=0.11.0
+
+# Day 2-3 Backend & Hybrid Retrieval (upcoming)
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.9.0
+scikit-learn>=1.5.0
+pytest>=8.3.0
