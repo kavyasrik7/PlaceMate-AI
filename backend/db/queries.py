@@ -228,3 +228,46 @@ class PlacementRepository:
                     }
                 )
         return results
+
+    def get_analytics_bundle(self) -> dict[str, Any]:
+        """Return structured analytics datasets for dashboard charts and KPIs."""
+        with self._connect() as conn:
+            companies = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM companies ORDER BY package_lpa DESC, company ASC"
+                ).fetchall()
+            ]
+            hiring = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM hiring_distribution ORDER BY total DESC, company ASC"
+                ).fetchall()
+            ]
+            trends = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM placement_trends ORDER BY company ASC, year ASC"
+                ).fetchall()
+            ]
+            overall_stats = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM overall_statistics ORDER BY avg_package DESC, company ASC"
+                ).fetchall()
+            ]
+            conflicts = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM conflicting_records ORDER BY company ASC"
+                ).fetchall()
+            ]
+        return {
+            "companies": companies,
+            "hiring_distribution": hiring,
+            "placement_trends": trends,
+            "overall_statistics": overall_stats,
+            "conflicts": conflicts,
+            "growth_rankings": self.get_package_growth_ranking(2021, 2024),
+            "package_to_cgpa_ratios": self.get_package_to_cgpa_ratios(),
+        }
